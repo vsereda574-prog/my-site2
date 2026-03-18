@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>НМТ Історія України — Підготовка</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0057B8;
+            --primary-yellow: #FFDD00;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --accent: #e63946;
+            --success: #06d6a0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            border-bottom: 3px solid var(--primary-yellow);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-yellow));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-tab {
+            padding: 10px 20px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .nav-tab:hover, .nav-tab.active {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 100px 20px 40px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 18px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            outline: none;
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        /* Progress Dashboard */
+        .progress-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .progress-header h2 {
+            color: var(--primary-blue);
+        }
+
+        .overall-progress {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--success);
+        }
+
+        .progress-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .progress-item {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        .progress-item h4 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-blue), var(--primary-yellow));
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        /* Periods Grid */
+        .periods-section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .periods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .period-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .period-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+
+        .period-header {
+            padding: 25px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .period-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--primary-blue), #004494);
+            opacity: 0.95;
+        }
+
+        .period-header.yellow::before {
+            background: linear-gradient(135deg, #f4d03f, var(--primary-yellow));
+        }
+
+        .period-header.green::before {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+
+        .period-header.red::before {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+
+        .period-header.purple::before {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+        }
+
+        .period-header.orange::before {
+            background: linear-gradient(135deg, #e67e22, #d35400);
+        }
+
+        .period-header.teal::before {
+            background: linear-gradient(135deg, #1abc9c, #16a085);
+        }
+
+        .period-header > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .period-number {
+            font-size: 3rem;
+            font-weight: 800;
+            opacity: 0.3;
+            position: absolute;
+            right: 20px;
+            top: 10px;
+        }
+
+        .period-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .period-dates {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .period-content {
+            padding: 25px;
+        }
+
+        .topics-list {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .topics-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .topics-list li::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .period-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #004494;
+        }
+
+        .btn-secondary {
+            background: var(--light);
+            color: var(--dark);
+            border: 2px solid #ddd;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        /* Content Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 900px;
+            margin: 50px auto;
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            animation: slideUp 0.3s;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close-modal:hover {
+            color: var(--accent);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--primary-blue), var(--primary-yellow));
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: var(--light);
+            border-radius: 15px;
+            margin-left: 20px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -34px;
+            top: 25px;
+            width: 16px;
+            height: 16px;
+            background: var(--primary-blue);
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px var(--primary-blue);
+        }
+
+        .timeline-date {
+            font-weight: 700;
+            color: var(--primary-blue);
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .timeline-desc {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Test Section */
+        .test-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .question-card {
+            margin-bottom: 30px;
+        }
+
+        .question-number {
+            color: var(--primary-blue);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .options-list {
+            list-style: none;
+        }
+
+        .option {
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            background: var(--light);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .option:hover {
+            background: #e8e8e8;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            border-color: var(--primary-blue);
+            background: #e3f2fd;
+        }
+
+        .option.correct {
+            border-color: var(--success);
+            background: #e8f5e9;
+        }
+
+        .option.wrong {
+            border-color: var(--accent);
+            background: #ffebee;
+        }
+
+        .explanation {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #fff3cd;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-yellow);
+        }
+
+        .explanation.show {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .test-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        /* Flashcards */
+        .flashcards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .flashcard {
+            height: 200px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .flashcard-front {
+            background: white;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .flashcard-back {
+            background: var(--primary-blue);
+            color: white;
+            transform: rotateY(180deg);
+            font-size: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-tabs {
+                display: none;
+            }
+            
+            .periods-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                margin: 20px;
+                padding: 20px;
+            }
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-blue), #004494);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">🇺🇦</div>
+                <span>НМТ Історія</span>
+            </div>
+            <nav class="nav-tabs">
+                <button class="nav-tab active" onclick="showSection('home')">Головна</button>
+                <button class="nav-tab" onclick="showSection('test')">Тести</button>
+                <button class="nav-tab" onclick="showSection('flashcards')">Картки</button>
+                <button class="nav-tab" onclick="showSection('timeline')">Хронологія</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Home Section -->
+        <div id="home-section">
+            <!-- Hero -->
+            <div class="hero">
+                <h1>Підготовка до НМТ з Історії України</h1>
+                <p>Інтерактивний курс з усіх тем шкільної програми. Вивчай, тестуй знання, готуйся до успіху!</p>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Пошук тем, дат, постатей..." onkeyup="searchContent()">
+                    <button class="search-btn">🔍</button>
+                </div>
+            </div>
+
+            <!-- Progress -->
+            <div class="progress-section">
+                <div class="progress-header">
+                    <h2>📊 Твій прогрес</h2>
+                    <div class="overall-progress" id="overallProgress">0%</div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="testsCompleted">0</div>
+                        <div class="stat-label">Тестів пройдено</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="cardsLearned">0</div>
+                        <div class="stat-label">Карток вивчено</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="topicsStudied">0</div>
+                        <div class="stat-label">Тем вивчено</div>
+                    </div>
+                </div>
+                <div class="progress-grid" id="progressGrid">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+
+            <!-- Periods -->
+            <div class="periods-section">
+                <h2 class="section-title">📚 Історичні періоди</h2>
+                <div class="periods-grid" id="periodsGrid">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Test Section -->
+        <div id="test-section" style="display: none;">
+            <div class="test-container">
+                <h2 style="margin-bottom: 30px; color: var(--primary-blue);">📝 Тестування</h2>
+                <div id="testContent">
+                    <!-- Generated by JS -->
+                </div>
+                <div class="test-controls">
+                    <button class="btn btn-secondary" onclick="prevQuestion()">← Попереднє</button>
+                    <button class="btn btn-primary" onclick="nextQuestion()">Наступне →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flashcards Section -->
+        <div id="flashcards-section" style="display: none;">
+            <div class="progress-section">
+                <h2 style="margin-bottom: 20px; color: var(--primary-blue);">🎴 Картки для запам'ятовування</h2>
+                <p style="margin-bottom: 20px; color: #666;">Клікни на картку, щоб перевернути її</p>
+                <div class="flashcards-grid" id="flashcardsGrid">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Timeline Section -->
+        <div id="timeline-section" style="display: none;">
+            <div class="progress-section">
+                <h2 style="margin-bottom: 30px; color: var(--primary-blue);">⏱️ Хронологія подій</h2>
+                <div class="timeline" id="timelineContent">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        // Data Structure
+        const periods = [
+            {
+                id: 1,
+                title: "Україна в найдавніші часи",
+                dates: "від появи людини до IX ст.",
+                color: "blue",
+                topics: [
+                    "Перші люди на території України",
+                    "Трипільська культура",
+                    "Кіммерійці, скіфи, сармати",
+                    "Слов'яни та їх розселення",
+                    "Анти та Русь (у візантійських джерелах)"
+                ],
+                keyDates: [
+                    { date: "40 тис. років тому", event: "Поява кроманьйонців", desc: "Перші представники сучасного типу людини" },
+                    { date: "VI–III тис. до н.е.", event: "Трипільська культура", desc: "Високорозвинена землеробська культура" },
+                    { date: "VII–III ст. до н.е.", event: "Скіфське царство", desc: "Кочові племена, що утворили державу" },
+                    { date: "II–IV ст.", event: "Готське панування", desc: "Готи створили тут свою державу" }
+                ],
+                figures: [
+                    { name: "Боспорське царство", desc: "Грецькі колонії на півдні України" },
+                    { name: "Анти", desc: "Слов'янські племена VI–VII ст." }
+                ]
+            },
+            {
+                id: 2,
+                title: "Київська Русь",
+                dates: "IX–XIII ст.",
+                color: "yellow",
+                topics: [
+                    "Утворення Київської Русі",
+                    "Правління Олега, Ігоря, Ольги",
+                    "Князь Володимир Великий",
+                    "Ярослав Мудрий та його доба",
+                    "Феодальна роздробленість",
+                    "Монгольська навала"
+                ],
+                keyDates: [
+                    { date: "882", event: "Похід Олега на Київ", desc: "Об'єднання Новгорода та Києва" },
+                    { date: "907", event: "Похід на Царгород", desc: "Укладення вигідного договору з Візантією" },
+                    { date: "988", event: "Хрещення Русі", desc: "Прийняття християнства як державної релігії" },
+                    { date: "1019–1054", event: "Правління Ярослава Мудрого", desc: "«Золотий вік» Київської Русі" },
+                    { date: "1036", event: "Побудова Софійського собору", desc: "Головний храм Київської Русі" },
+                    { date: "1240", event: "Зруйнування Києва Батиєм", desc: "Кінець могутності Київської Русі" }
+                ],
+                figures: [
+                    { name: "Олег Віщий", desc: "Великий князь київський (882–912)" },
+                    { name: "Ольга", desc: "Перша християнка на Русі, свята рівноапостольна" },
+                    { name: "Володимир Великий", desc: "Хреститель Русі (980–1015)" },
+                    { name: "Ярослав Мудрий", desc: "Князь, який видав «Руську правду»" },
+                    { name: "Володимир Мономах", desc: "Автор «Повчання дітям»" }
+                ]
+            },
+            {
+                id: 3,
+                title: "Галицько-Волинське князівство",
+                dates: "XII–XIV ст.",
+                color: "green",
+                topics: [
+                    "Утворення Галицького і Волинського князівств",
+                    "Ярослав Осмомисл",
+                    "Роман Мстиславич",
+                    "Данило Галицький та коронація",
+                    "Боротьба з монголо-татарами",
+                    "Приєднання до Польщі та Литви"
+                ],
+                keyDates: [
+                    { date: "1199", event: "Об'єднання Галичини та Волині", desc: "Роман Мстиславич об'єднав землі" },
+                    { date: "1238–1264", event: "Правління Данила", desc: "Останній великий князь Київської Русі" },
+                    { date: "1253", event: "Коронація Данила", desc: "Папа Інокентій IV коронував Данила" },
+                    { date: "1340", event: "Смерть Юрія II", desc: "Приєднання Галичини до Польщі" }
+                ],
+                figures: [
+                    { name: "Ярослав Осмомисл", desc: "Князь Галицький, «славний владика»" },
+                    { name: "Роман Мстиславич", desc: "«Автократ усієї Русі»" },
+                    { name: "Данило Галицький", desc: "Перший король Русі" }
+                ]
+            },
+            {
+                id: 4,
+                title: "Українські землі під владою Литви та Польщі",
+                dates: "XIV–XVI ст.",
+                color: "purple",
+                topics: [
+                    "Велике князівство Литовське",
+                    "Городельська унія 1413",
+                    "Кревська унія 1385",
+                    "Люблінська унія 1569",
+                    "Поширення магдебурзького права",
+                    "Перші козацькі вольниці"
+                ],
+                keyDates: [
+                    { date: "1385", event: "Кревська унія", desc: "Унія Польщі та Литви" },
+                    { date: "1413", event: "Городельська унія", desc: "Рівноправність шляхти" },
+                    { date: "1492", event: "Перша згадка про козаків", desc: "Початок козацтва" },
+                    { date: "1569", event: "Люблінська унія", desc: "Утворення Речі Посполитої" }
+                ],
+                figures: [
+                    { name: "Вітовт", desc: "Великий князь литовський" },
+                    { name: "Князь Костянтин Острозький", desc: "Захисник православ'я" }
+                ]
+            },
+            {
+                id: 5,
+                title: "Козацька доба",
+                dates: "XVI–XVIII ст.",
+                color: "orange",
+                topics: [
+                    "Запорозька Січ",
+                    "Козацько-селянські повстання",
+                    "Хмельницьке повстання 1648–1657",
+                    "Переяславська рада 1654",
+                    "Руїна",
+                    "Мазепа та Полтавська битва",
+                    "Знищення Запорозької Січі"
+                ],
+                keyDates: [
+                    { date: "1556", event: "Заснування Січі", desc: "Дмитро Вишневецький заснував Січ" },
+                    { date: "1591–1593", event: "Повстання Косинського", desc: "Перше козацьке повстання" },
+                    { date: "1620–1621", event: "Хотинська війна", desc: "Петро Сагайдачний" },
+                    { date: "1648", event: "Повстання Хмельницького", desc: "Початок Національно-визвольної війни" },
+                    { date: "1654", event: "Переяславська рада", desc: "Присяга на вірність царю" },
+                    { date: "1709", event: "Полтавська битва", desc: "Поразка Мазепи та шведів" },
+                    { date: "1775", event: "Знищення Січі", desc: "Остання Запорозька Січ зруйнована" }
+                ],
+                figures: [
+                    { name: "Дмитро Вишневецький (Байда)", desc: "Засновник Запорозької Січі" },
+                    { name: "Петро Сагайдачний", desc: "Гетьман, захисник православ'я" },
+                    { name: "Богдан Хмельницький", desc: "Гетьман, очільник визвольної війни" },
+                    { name: "Іван Мазепа", desc: "Гетьман, союзник Карла XII" },
+                    { name: "Пилип Орлик", desc: "Автор першої Конституції України" }
+                ]
+            },
+            {
+                id: 6,
+                title: "Україна в складі Російської імперії",
+                dates: "XVIII–XX ст.",
+                color: "red",
+                topics: [
+                    "Ліквідація Гетьманщини",
+                    "Колонізація Півдня (Новоросія)",
+                    "Селянський рух та опришки",
+                    "Гайдамацькі рухи",
+                    "Кирило-Мефодіївське братство",
+                    "Народницький рух",
+                    "Українська революція 1917–1921"
+                ],
+                keyDates: [
+                    { date: "1764", event: "Ліквідація Гетьманщини", desc: "Катерина II скасувала гетьманство" },
+                    { date: "1768", event: "Коліївщина", desc: "Гайдамацьке повстання" },
+                    { date: "1847", event: "Арешт Кирило-Мефодіївців", desc: "Репресії проти української інтелігенції" },
+                    { date: "1861", event: "Скасування кріпацтва", desc: "Реформа Олександра II" },
+                    { date: "1876", event: "Емський указ", desc: "Заборона української мови" },
+                    { date: "1917", event: "Центральна Рада", desc: "Утворення українського парламенту" },
+                    { date: "1918", event: "Незалежність УНР", desc: "IV Універсал" }
+                ],
+                figures: [
+                    { name: "Григорій Сковорода", desc: "Український філософ і поет" },
+                    { name: "Тарас Шевченко", desc: "Кобзар, духовний батько нації" },
+                    { name: "Михайло Грушевський", desc: "Історик, голова Центральної Ради" },
+                    { name: "Симон Петлюра", desc: "Головний отаман військ УНР" }
+                ]
+            },
+            {
+                id: 7,
+                title: "Україна в XX–XXI століттях",
+                dates: "1921–2026",
+                color: "teal",
+                topics: [
+                    "Українізація 1920-х",
+                    "Голодомор 1932–1933",
+                    "Друга світова війна",
+                    "ОУН/УПА",
+                    "Дисидентський рух",
+                    "Незалежність 1991",
+                    "Помаранчева революція",
+                    "Революція Гідності",
+                    "Російська агресія"
+                ],
+                keyDates: [
+                    { date: "1932–1933", event: "Голодомор", desc: "Геноцид українського народу" },
+                    { date: "1941", event: "Акт відновлення УДК", desc: "Проголошення незалежності у Львові" },
+                    { date: "1954", event: "Передача Криму", desc: "Крим передано УРСР" },
+                    { date: "1986", event: "Чорнобильська катастрофа", desc: "Аварія на ЧАЕС" },
+                    { date: "1991", event: "Акт проголошення незалежності", desc: "Незалежність підтверджена референдумом" },
+                    { date: "2004", event: "Помаранчева революція", desc: "Захист демократичних виборів" },
+                    { date: "2014", event: "Революція Гідності", desc: "Євромайдан, анексія Криму, війна на Донбасі" },
+                    { date: "2022", event: "Повномасштабне вторгнення", desc: "Росія розпочала повномасштабну війну" }
+                ],
+                figures: [
+                    { name: "Степан Бандера", desc: "Провідник ОУН" },
+                    { name: "В'ячеслав Чорновіл", desc: "Дисидент, політик" },
+                    { name: "Леонід Кравчук", desc: "Перший Президент України" },
+                    { name: "Віктор Ющенко", desc: "Президент під час Помаранчевої революції" }
+                ]
+            }
+        ];
+
+        // Test Questions
+        const testQuestions = [
+            {
+                question: "У якому році відбулося хрещення Русі?",
+                options: ["988 р.", "1019 р.", "882 р.", "1036 р."],
+                correct: 0,
+                explanation: "988 рік — хрещення Русі князем Володимиром Великим. Це стало ключовою подією в історії та культурі українського народу."
+            },
+            {
+                question: "Хто був автором «Повчання дітям»?",
+                options: ["Ярослав Мудрий", "Володимир Мономах", "Олег Віщий", "Святослав"],
+                correct: 1,
+                explanation: "Володимир Мономах (1053–1125) — князь, автор відомого літературного твору «Повчання дітям»."
+            },
+            {
+                question: "Коли була проголошена незалежність України?",
+                options: ["24 серпня 1990", "24 серпня 1991", "1 грудня 1991", "16 липня 1990"],
+                correct: 1,
+                explanation: "24 серпня 1991 року Верховна Рада України прийняла Акт проголошення незалежності України."
+            },
+            {
+                question: "Яка подія відбулася у 1654 році?",
+                options: ["Коронація Данила", "Переяславська рада", "Люблінська унія", "Кревська унія"],
+                correct: 1,
+                explanation: "1654 рік — Переяславська рада, де козацька старшина присягнула на вірність московському царю."
+            },
+            {
+                question: "Хто очолив Національно-визвольну війну 1648–1657 років?",
+                options: ["Іван Мазепа", "Петро Сагайдачний", "Богдан Хмельницький", "Павло Тетеря"],
+                correct: 2,
+                explanation: "Богдан Хмельницький (1595–1657) — гетьман Війська Запорозького, очільник Національно-визвольної війни."
+            }
+        ];
+
+        // State
+        let currentTestQuestion = 0;
+        let testScore = 0;
+        let userProgress = JSON.parse(localStorage.getItem('nmtProgress')) || {
+            testsCompleted: 0,
+            cardsLearned: 0,
+            topicsStudied: [],
+            periodProgress: {}
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPeriods();
+            renderProgress();
+            renderTest();
+            renderFlashcards();
+            renderTimeline();
+            updateStats();
+        });
+
+        // Render Periods
+        function renderPeriods() {
+            const grid = document.getElementById('periodsGrid');
+            grid.innerHTML = periods.map(period => `
+                <div class="period-card" onclick="openPeriod(${period.id})">
+                    <div class="period-header ${period.color}">
+                        <div class="period-number">0${period.id}</div>
+                        <div class="period-title">${period.title}</div>
+                        <div class="period-dates">${period.dates}</div>
+                    </div>
+                    <div class="period-content">
+                        <ul class="topics-list">
+                            ${period.topics.slice(0, 4).map(t => `<li>${t}</li>`).join('')}
+                            ${period.topics.length > 4 ? `<li style="color: #999;">+${period.topics.length - 4} тем</li>` : ''}
+                        </ul>
+                        <div class="period-actions">
+                            <button class="btn btn-primary" onclick="event.stopPropagation(); startTest(${period.id})">Тест</button>
+                            <button class="btn btn-secondary" onclick="event.stopPropagation(); openPeriod(${period.id})">Детальніше</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Progress
+        function renderProgress() {
+            const grid = document.getElementById('progressGrid');
+            grid.innerHTML = periods.map(period => {
+                const progress = userProgress.periodProgress[period.id] || 0;
+                return `
+                    <div class="progress-item">
+                        <h4>${period.title}</h4>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${progress}%"></div>
+                        </div>
+                        <small>${progress}% вивчено</small>
+                    </div>
+                `;
+            }).join('');
+            
+            const totalProgress = periods.reduce((acc, p) => acc + (userProgress.periodProgress[p.id] || 0), 0) / periods.length;
+            document.getElementById('overallProgress').textContent = Math.round(totalProgress) + '%';
+        }
+
+        // Open Period Modal
+        function openPeriod(id) {
+            const period = periods.find(p => p.id === id);
+            const modalBody = document.getElementById('modalBody');
+            
+            modalBody.innerHTML = `
+                <h2 style="color: var(--primary-blue); margin-bottom: 20px;">${period.title}</h2>
+                <p style="color: #666; margin-bottom: 30px; font-size: 1.1rem;">${period.dates}</p>
+                
+                <h3 style="margin-bottom: 15px;">📋 Основні теми:</h3>
+                <ul style="margin-bottom: 30px; line-height: 2;">
+                    ${period.topics.map(t => `<li>${t}</li>`).join('')}
+                </ul>
+                
+                <h3 style="margin-bottom: 15px;">👤 Ключові постаті:</h3>
+                <div style="display: grid; gap: 15px; margin-bottom: 30px;">
+                    ${period.figures.map(f => `
+                        <div style="background: var(--light); padding: 15px; border-radius: 10px;">
+                            <strong style="color: var(--primary-blue);">${f.name}</strong>
+                            <p style="color: #666; margin-top: 5px;">${f.desc}</p>
+                        </div>
+                    `).join('')}
+                </div>
+                
+                <button class="btn btn-primary" style="width: 100%; padding: 15px;" onclick="markStudied(${id})">
+                    ✓ Позначити як вивчене
+                </button>
+            `;
+            
+            document.getElementById('modal').style.display = 'block';
+        }
+
+        // Mark as Studied
+        function markStudied(periodId) {
+            if (!userProgress.topicsStudied.includes(periodId)) {
+                userProgress.topicsStudied.push(periodId);
+                userProgress.periodProgress[periodId] = 100;
+                saveProgress();
+                renderProgress();
+                updateStats();
+                closeModal();
+            }
+        }
+
+        // Test Functions
+        function renderTest() {
+            const q = testQuestions[currentTestQuestion];
+            const testContent = document.getElementById('testContent');
+            
+            testContent.innerHTML = `
+                <div class="question-card">
+                    <div class="question-number">Питання ${currentTestQuestion + 1} з ${testQuestions.length}</div>
+                    <div class="question-text">${q.question}</div>
+                    <ul class="options-list">
+                        ${q.options.map((opt, i) => `
+                            <li class="option" onclick="selectOption(${i})" data-index="${i}">${opt}</li>
+                        `).join('')}
+                    </ul>
+                    <div class="explanation" id="explanation">
+                        <strong>Пояснення:</strong><br>${q.explanation}
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectOption(index) {
+            const q = testQuestions[currentTestQuestion];
+            const options = document.querySelectorAll('.option');
+            
+            options.forEach((opt, i) => {
+                opt.classList.remove('selected', 'correct', 'wrong');
+                if (i === index) {
+                    opt.classList.add('selected');
+                    if (i === q.correct) {
+                        opt.classList.add('correct');
+                    } else {
+                        opt.classList.add('wrong');
+                    }
+                }
+                if (i === q.correct && i !== index) {
+                    opt.classList.add('correct');
+                }
+                opt.onclick = null; // Disable further clicks
+            });
+            
+            document.getElementById('explanation').classList.add('show');
+            
+            if (index === q.correct) {
+                testScore++;
+            }
+        }
+
+        function nextQuestion() {
+            if (currentTestQuestion < testQuestions.length - 1) {
+                currentTestQuestion++;
+                renderTest();
+            } else {
+                finishTest();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentTestQuestion > 0) {
+                currentTestQuestion--;
+                renderTest();
+            }
+        }
+
+        function finishTest() {
+            const testContent = document.getElementById('testContent');
+            const percentage = Math.round((testScore / testQuestions.length) * 100);
+            
+            testContent.innerHTML = `
+                <div style="text-align: center; padding: 40px;">
+                    <div style="font-size: 4rem; margin-bottom: 20px;">${percentage >= 80 ? '🎉' : percentage >= 60 ? '👍' : '📚'}</div>
+                    <h2 style="margin-bottom: 20px;">Тест завершено!</h2>
+                    <p style="font-size: 1.3rem; margin-bottom: 30px;">
+                        Ваш результат: <strong style="color: var(--primary-blue);">${testScore} з ${testQuestions.length}</strong> (${percentage}%)
+                    </p>
+                    <button class="btn btn-primary" onclick="restartTest()" style="padding: 15px 40px;">
+                        Пройти ще раз
+                    </button>
+                </div>
+            `;
+            
+            userProgress.testsCompleted++;
+            saveProgress();
+            updateStats();
+        }
+
+        function restartTest() {
+            currentTestQuestion = 0;
+            testScore = 0;
+            renderTest();
+        }
+
+        function startTest(periodId) {
+            showSection('test');
+            // Could filter questions by period in future
+        }
+
+        // Flashcards
+        function renderFlashcards() {
+            const allFigures = periods.flatMap(p => p.figures.map(f => ({...f, period: p.title})));
+            const grid = document.getElementById('flashcardsGrid');
+            
+            grid.innerHTML = allFigures.map((f, i) => `
+                <div class="flashcard" onclick="this.classList.toggle('flipped'); markCardLearned(${i})">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <div>
+                                <div style="font-size: 1.3rem; margin-bottom: 10px;">${f.name}</div>
+                                <small style="color: #999;">${f.period}</small>
+                            </div>
+                        </div>
+                        <div class="flashcard-back">
+                            ${f.desc}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function markCardLearned(index) {
+            if (!userProgress.cardsLearned.includes(index)) {
+                userProgress.cardsLearned.push(index);
+                saveProgress();
+                updateStats();
+            }
+        }
+
+        // Timeline
+        function renderTimeline() {
+            const allDates = periods.flatMap(p => p.keyDates.map(d => ({...d, period: p.title})));
+            const timeline = document.getElementById('timelineContent');
+            
+            timeline.innerHTML = allDates.map(d => `
+                <div class="timeline-item">
+                    <div class="timeline-date">${d.date}</div>
+                    <div class="timeline-title">${d.event}</div>
+                    <div class="timeline-desc">${d.desc}</div>
+                    <small style="color: #999;">${d.period}</small>
+                </div>
+            `).join('');
+        }
+
+        // Navigation
+        function showSection(section) {
+            // Hide all sections
+            document.getElementById('home-section').style.display = 'none';
+            document.getElementById('test-section').style.display = 'none';
+            document.getElementById('flashcards-section').style.display = 'none';
+            document.getElementById('timeline-section').style.display = 'none';
+            
+            // Show selected
+            document.getElementById(section + '-section').style.display = 'block';
+            
+            // Update nav
+            document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            window.scrollTo(0, 0);
+        }
+
+        // Search
+        function searchContent() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            if (query.length < 2) return;
+            
+            const results = [];
+            periods.forEach(p => {
+                if (p.title.toLowerCase().includes(query)) results.push({type: 'period', data: p});
+                p.topics.forEach(t => {
+                    if (t.toLowerCase().includes(query)) results.push({type: 'topic', data: t, period: p.title});
+                });
+                p.figures.forEach(f => {
+                    if (f.name.toLowerCase().includes(query)) results.push({type: 'figure', data: f});
+                });
+            });
+            
+            if (results.length > 0) {
+                const modalBody = document.getElementById('modalBody');
+                modalBody.innerHTML = `
+                    <h2 style="margin-bottom: 20px;">🔍 Результати пошуку</h2>
+                    ${results.map(r => `
+                        <div style="padding: 15px; background: var(--light); margin-bottom: 10px; border-radius: 10px;">
+                            ${r.type === 'period' ? `<strong style="color: var(--primary-blue);">${r.data.title}</strong>` : ''}
+                            ${r.type === 'topic' ? `<strong>Тема:</strong> ${r.data} <small>(${r.period})</small>` : ''}
+                            ${r.type === 'figure' ? `<strong style="color: var(--primary-blue);">${r.data.name}</strong><p>${r.data.desc}</p>` : ''}
+                        </div>
+                    `).join('')}
+                `;
+                document.getElementById('modal').style.display = 'block';
+            }
+        }
+
+        // Modal
+        function closeModal(e) {
+            if (!e || e.target.id === 'modal') {
+                document.getElementById('modal').style.display = 'none';
+            }
+        }
+
+        // Stats
+        function updateStats() {
+            document.getElementById('testsCompleted').textContent = userProgress.testsCompleted;
+            document.getElementById('cardsLearned').textContent = userProgress.cardsLearned.length || 0;
+            document.getElementById('topicsStudied').textContent = userProgress.topicsStudied.length;
+        }
+
+        // Save Progress
+        function saveProgress() {
+            localStorage.setItem('nmtProgress', JSON.stringify(userProgress));
+        }
+    </script>
+</body>
+</html>
